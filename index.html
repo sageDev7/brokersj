@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:image" content="https://i.imgur.com/eGMSpVx.png">
+<link rel="icon" href="./favicon.png" type="image/png">
+
+<title>Brokers Jurídico · Inmobiliario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --coral:#efba98;--white:#ffffff;--black:#000000;--gray:#333;--gray-light:#666
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;height:100px;display:flex;align-items:center;justify-content:center;padding:0 4rem;transition:background .3s,box-shadow .3s;background:transparent}
+.navbar.scrolled{background:var(--black);box-shadow:0 2px 15px rgba(0,0,0,.3)}
+.nav-logo-img{height:70px;width:auto;position:absolute;left:calc(50% - 400px);opacity:0;transition:opacity .3s}
+.navbar.scrolled .nav-logo-img{opacity:1}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--white);text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--coral)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;position:absolute;right:2rem}
+.hamburger span{width:24px;height:2px;background:var(--white);transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-nav.open{display:flex;opacity:1;pointer-events:auto}
+.mobile-nav a{color:var(--white);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;transition:color .3s}
+.mobile-nav a:hover{color:var(--coral)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0 4rem;background:var(--black);overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1600&q=80') center/cover no-repeat;filter:grayscale(100%);opacity:.08;z-index:0}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero-logo{margin-bottom:2.5rem;margin-top:3rem}
+.hero-logo img{width:160px;height:auto}
+.hero-title{font-family:'Montserrat',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:.8rem;letter-spacing:.02em;text-transform:uppercase}
+.hero-subtitle{font-family:'Cinzel',serif;font-size:clamp(.9rem,2vw,1.2rem);font-weight:400;color:var(--coral);letter-spacing:.25em;text-transform:uppercase;margin-bottom:3rem}
+.hero-text{font-size:1.05rem;color:rgba(255,255,255,.85);line-height:1.9;max-width:700px;margin:0 auto 3rem;font-weight:300}
+.hero-cta{display:inline-flex;align-items:center;gap:.8rem;padding:1.1rem 2.8rem;background:var(--coral);color:var(--black);text-decoration:none;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;transition:all .3s;border-radius:0}
+.hero-cta:hover{background:var(--white);transform:translateY(-3px)}
+.hero-cta i{font-size:1rem}
+
+/* SECTION */
+.section{padding:6rem 4rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{font-size:.65rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--coral);margin-bottom:.8rem}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;color:var(--black);line-height:1.3;letter-spacing:.05em;text-transform:uppercase}
+.section-title.white{color:var(--white)}
+
+/* SOBRE */
+.sobre{background:var(--white)}
+.sobre-content{max-width:900px;margin:0 auto;text-align:center}
+.sobre-text{font-size:.95rem;color:var(--gray);line-height:1.9;margin-bottom:1.8rem;font-weight:300}
+.sobre-highlight{background:var(--black);color:var(--white);padding:3rem;margin-top:3rem;border-top:3px solid var(--coral)}
+.sobre-highlight p{font-size:1rem;line-height:1.9;font-weight:300}
+
+/* SERVICIOS */
+.servicios{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.servicios::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1436450412740-6b988f486c6b?w=1600&q=80') center/cover no-repeat;filter:grayscale(100%);opacity:.06;z-index:0}
+.servicios-intro{max-width:800px;margin:0 auto 4rem;text-align:center;font-size:1rem;color:rgba(255,255,255,.8);line-height:1.8;font-weight:300;position:relative;z-index:2}
+.servicios-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:3rem;position:relative;z-index:2}
+.servicio-area{background:rgba(255,255,255,.03);padding:3rem 2.5rem;border:1px solid rgba(239,186,152,.2);transition:all .3s}
+.servicio-area:hover{background:rgba(255,255,255,.05);border-color:var(--coral)}
+.servicio-area h3{font-family:'Cinzel',serif;font-size:1.4rem;font-weight:600;color:var(--coral);margin-bottom:2rem;letter-spacing:.08em;text-transform:uppercase}
+.servicio-list{list-style:none}
+.servicio-list li{font-size:.88rem;color:rgba(255,255,255,.85);line-height:2;padding-left:1.5rem;position:relative;margin-bottom:.8rem;font-weight:300}
+.servicio-list li::before{content:'•';position:absolute;left:0;color:var(--coral);font-size:1.2rem}
+
+/* EQUIPO */
+.equipo{background:var(--white)}
+.equipo-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:3rem}
+.equipo-miembro{text-align:center;padding:2.5rem;background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.equipo-miembro::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=1600&q=80') center/cover no-repeat;filter:grayscale(100%);opacity:.05;z-index:0}
+.equipo-miembro h3,.equipo-miembro .cargo,.equipo-miembro .matricula,.equipo-miembro p{position:relative;z-index:2}
+.equipo-miembro h3{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:600;color:var(--coral);margin-bottom:.5rem;letter-spacing:.05em}
+.equipo-miembro .cargo{font-size:.75rem;color:var(--white);margin-bottom:.3rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.equipo-miembro .matricula{font-size:.8rem;color:rgba(255,255,255,.7);margin-bottom:1.5rem}
+.equipo-miembro p{font-size:.85rem;color:rgba(255,255,255,.8);line-height:1.8;font-weight:300}
+
+/* FACEBOOK */
+.facebook{background:var(--white)}
+.facebook-grid{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:3rem;align-items:center}
+.facebook-embed{width:100%;max-width:500px}
+.facebook-embed iframe{width:100%!important;border:none;overflow:hidden}
+
+/* FAQ */
+.faq{background:var(--black);color:var(--white);position:relative;overflow:hidden}
+.faq::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&q=80') center/cover no-repeat;filter:grayscale(100%);opacity:.06;z-index:0}
+.faq .section-header{position:relative;z-index:2}
+.faq-list{max-width:800px;margin:0 auto;position:relative;z-index:2}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:0}
+.faq-question{width:100%;background:none;border:none;color:var(--white);font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:500;text-align:center;padding:1.5rem 0;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:1.5rem;transition:color .3s;letter-spacing:.05em}
+.faq-question:hover{color:var(--coral)}
+.faq-question i{font-size:.7rem;color:var(--coral);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:.88rem;line-height:1.8;color:rgba(255,255,255,.8);text-align:center;font-weight:300}
+.faq-item.open .faq-answer{max-height:300px;padding-bottom:1.5rem}
+
+/* CONTACTO */
+.contacto{background:var(--white)}
+.contacto-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contacto-info h3{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:600;color:var(--black);margin-bottom:1rem;letter-spacing:.05em;text-transform:uppercase}
+.contacto-info p{font-size:.95rem;color:var(--gray);line-height:1.8;margin-bottom:2rem;font-weight:300}
+.contacto-detail{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}
+.contacto-detail-icon{width:42px;height:42px;background:var(--black);color:var(--coral);display:flex;align-items:center;justify-content:center;border-radius:0;flex-shrink:0;font-size:.95rem}
+.contacto-detail-text h4{font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--coral);margin-bottom:.3rem}
+.contacto-detail-text p{font-size:.88rem;color:var(--gray);font-weight:300}
+.contacto-detail-text a{color:var(--gray);text-decoration:none;transition:color .3s}
+.contacto-detail-text a:hover{color:var(--black)}
+.contacto-form{background:var(--black);padding:3rem;color:var(--white)}
+.form-title{font-family:'Cinzel',serif;font-size:1.5rem;font-weight:600;color:var(--coral);margin-bottom:.5rem;letter-spacing:.05em;text-transform:uppercase}
+.form-subtitle{font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:2rem;font-weight:300}
+.form-group{margin-bottom:1.3rem}
+.form-group label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:.5rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.95rem 1rem;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);font-family:'Montserrat',sans-serif;font-size:.9rem;color:var(--white);transition:border-color .3s;outline:none;border-radius:0}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--coral);background:rgba(255,255,255,.08)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23efba98'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem;cursor:pointer;appearance:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-submit{width:100%;padding:1rem;background:var(--coral);border:none;color:var(--black);font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .3s;margin-top:.5rem;border-radius:0}
+.btn-submit:hover{background:var(--white)}
+
+/* MAPA */
+.mapa{padding:0;height:450px}
+.mapa iframe{width:100%;height:100%;border:0}
+
+/* FOOTER */
+.footer{background:var(--black);color:var(--white);padding:3.5rem 4rem 2rem}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo img{height:80px;width:auto;margin-bottom:1rem}
+.footer-brand p{font-size:.8rem;color:rgba(255,255,255,.6);line-height:1.7;max-width:280px;font-weight:300}
+.footer-col h4{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.6rem}
+.footer-col a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;transition:color .3s;font-weight:300}
+.footer-col a:hover{color:var(--white)}
+.footer-social{display:flex;gap:1rem;margin-top:1.5rem}
+.footer-social a{width:36px;height:36px;background:rgba(255,255,255,.05);color:var(--coral);display:flex;align-items:center;justify-content:center;border-radius:0;font-size:.85rem;text-decoration:none;transition:background .3s,color .3s;text-transform:none}
+.footer-social a:hover{background:var(--coral);color:var(--black)}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:2rem;text-align:center}
+.footer-bottom p{font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.6;font-weight:300}
+
+/* WHATSAPP */
+.whatsapp-btn{position:fixed;bottom:2rem;right:2rem;width:58px;height:58px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.6rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .3s,box-shadow .3s;z-index:900}
+.whatsapp-btn:hover{transform:scale(1.08);box-shadow:0 6px 25px rgba(37,211,102,.5)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .navbar{padding:0 2rem;justify-content:center}
+  .nav-logo-img{position:static;margin:0 auto}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:6rem 2rem}
+  .section{padding:5rem 2rem}
+  .sobre-content{text-align:center}
+  .servicios-grid{grid-template-columns:1fr}
+  .servicio-area{text-align:center}
+  .servicio-area h3{text-align:center}
+  .servicio-list li{text-align:center;padding-left:0}
+  .servicio-list li::before{position:static;margin-right:.5rem}
+  .equipo-grid{grid-template-columns:1fr}
+  .facebook-grid{max-width:100%;padding:0 1rem}
+  .facebook-embed{max-width:100%}
+  .facebook-embed iframe{width:100%!important}
+  .contacto-grid{grid-template-columns:1fr;gap:3rem}
+  .contacto-info{text-align:center}
+  .contacto-detail{flex-direction:column;align-items:center;text-align:center}
+  .contacto-form{text-align:center}
+  .form-title,.form-subtitle{text-align:center}
+  .form-group label{text-align:center}
+  .form-group input::placeholder,.form-group textarea::placeholder{text-align:center}
+  .footer{padding:3rem 2rem 1.5rem}
+  .footer-grid{grid-template-columns:1fr;gap:2rem;text-align:center}
+  .footer-logo img{margin:0 auto}
+  .footer-brand p{max-width:none}
+  .footer-social{justify-content:center}
+  .footer-bottom{text-align:center}
+}
+@media(max-width:600px){
+  .navbar{padding:0 1.5rem;height:90px}
+  .nav-logo-img{height:60px}
+  .hero{padding:5rem 1.5rem}
+  .hero-logo{margin-top:2rem}
+  .hero-logo img{width:130px}
+  .section{padding:4rem 1.5rem}
+  .section-title{font-size:1.8rem}
+  .servicios-intro{font-size:.9rem}
+  .servicio-area{padding:2rem 1.5rem}
+  .equipo-miembro{padding:2rem 1.5rem}
+  .contacto-form{padding:2rem 1.5rem}
+  .form-row{grid-template-columns:1fr}
+  .footer{padding:2.5rem 1.5rem 1.5rem}
+  .mapa{height:350px}
+}
+@media(max-width:400px){
+  .navbar{height:85px}
+  .nav-logo-img{height:55px}
+  .hero{padding:4rem 1rem}
+  .hero-logo img{width:110px}
+  .section{padding:3.5rem 1rem}
+  .section-title{font-size:1.5rem}
+  .servicio-area{padding:1.5rem 1rem}
+  .equipo-miembro{padding:1.5rem 1rem}
+  .contacto-form{padding:1.5rem 1rem}
+  .footer{padding:2rem 1rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <img src="./logo.png" alt="Brokers" class="nav-logo-img">
+  <ul class="nav-links">
+    <li><a href="#sobre">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#sobre" onclick="closeMobileNav()">Nosotros</a>
+  <a href="#servicios" onclick="closeMobileNav()">Servicios</a>
+  <a href="#equipo" onclick="closeMobileNav()">Equipo</a>
+  <a href="#contacto" onclick="closeMobileNav()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo"><img src="./logo.png" alt="Brokers"></div>
+    <h1 class="hero-title">BROKERS</h1>
+    <p class="hero-subtitle">Jurídico · Inmobiliario</p>
+    <p class="hero-text">Somos un Estudio Jurídico-Inmobiliario moderno, capacitado para brindar respuestas rápidas, eficientes y adecuadas. Combinamos experiencia legal con conocimiento inmobiliario para ofrecer soluciones integrales.</p>
+    <a href="https://wa.me/5493584372366" target="_blank" class="hero-cta"><i class="fab fa-whatsapp"></i> Consultá Ahora</a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section sobre" id="sobre">
+  <div class="section-header">
+    <div class="section-label">Quiénes Somos</div>
+    <h2 class="section-title">NUESTRO ESTUDIO</h2>
+  </div>
+  <div class="sobre-content">
+    <p class="sobre-text">Desde el comienzo nuestro objetivo siempre fue realizar la actividad inmobiliaria de forma justa y honesta a la vanguardia de la tecnología e implementando herramientas y procedimientos de calidad.</p>
+    <p class="sobre-text">Los servicios que ofrecemos apuntan a satisfacer a nuestros clientes en el proceso integral de comercialización de un inmueble tanto en alquileres como en venta.</p>
+    <p class="sobre-text">Nos enfocamos en distintas ramas del derecho entre ellas: Inmobiliario, Empresarial, Civil y Comercial, Familia, Sucesiones, Laboral, Penal. Siempre con un enfoque profesional y personalizado.</p>
+    <div class="sobre-highlight">
+      <p>Por ello, es que en nuestra firma contamos con redes especialmente destinadas a publicitar nuestros servicios de intermediación inmobiliaria a cargo de nuestra Profesional Martillera y Corredora Pública.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section servicios" id="servicios">
+  <div class="section-header">
+    <div class="section-label">Áreas de Práctica</div>
+    <h2 class="section-title white">NUESTROS SERVICIOS</h2>
+  </div>
+  <p class="servicios-intro">Combinamos experiencia legal con conocimiento del mercado inmobiliario. Nuestro equipo está preparado para asesorarte en cada etapa de tu proyecto.</p>
+  <div class="servicios-grid">
+    <div class="servicio-area">
+      <h3>Servicios Jurídicos</h3>
+      <ul class="servicio-list">
+        <li>Derecho Inmobiliario</li>
+        <li>Derecho Empresarial</li>
+        <li>Derecho Civil y Comercial</li>
+        <li>Derecho Laboral</li>
+        <li>Derecho de Familia y Sucesiones</li>
+        <li>Derecho Penal</li>
+        <li>Contratos</li>
+        <li>Defensas Penales</li>
+        <li>Divorcios y Cuota Alimentaria</li>
+        <li>Reclamos Laborales</li>
+      </ul>
+    </div>
+    <div class="servicio-area">
+      <h3>Servicios Inmobiliarios</h3>
+      <ul class="servicio-list">
+        <li>Ventas y Alquileres de Inmuebles</li>
+        <li>Administración de Consorcios</li>
+        <li>Administración de Alquileres</li>
+        <li>Tasaciones</li>
+        <li>Asesoramiento en Compra-Venta</li>
+        <li>Usucapiones y Posesiones</li>
+        <li>Escrituración de Inmuebles</li>
+        <li>Gestión Integral Inmobiliaria</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="section equipo" id="equipo">
+  <div class="section-header">
+    <div class="section-label">Nuestro Equipo</div>
+    <h2 class="section-title">PROFESIONALES</h2>
+  </div>
+  <div class="equipo-grid">
+    <div class="equipo-miembro">
+      <h3>Dr. Federico Palacio</h3>
+      <p class="cargo">Abogado</p>
+      <p class="matricula">M.P. 2-1817 · M.F. T: 509 F: 341</p>
+      <p>Graduado de la Universidad Empresarial Siglo XXI. En el año 2019 se incorpora a BROKERS, lo cual le ha permitido desarrollarse de manera sólida y destacada en el campo del Derecho Empresarial e Inmobiliario. Actualmente se desempeña como TITULAR a cargo del sector jurídico.</p>
+    </div>
+    <div class="equipo-miembro">
+      <h3>Mariela Lanfranco</h3>
+      <p class="cargo">Martillera y Corredora Pública</p>
+      <p class="matricula">M.P. 5449</p>
+      <p>Profesional especializada en intermediación inmobiliaria. A cargo de publicitar nuestros servicios de venta y alquiler de inmuebles, administración de consorcios y gestión integral de propiedades. Con amplia experiencia en el mercado inmobiliario de Río Cuarto.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACEBOOK -->
+<section class="section facebook" id="facebook">
+  <div class="section-header">
+    <div class="section-label">Nuestras Publicaciones</div>
+    <h2 class="section-title">SEGUINOS EN FACEBOOK</h2>
+  </div>
+  <div class="facebook-grid">
+    <div class="facebook-embed">
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbrokers.juridico%2Fposts%2Fpfbid02eu211PDPJQ13Pdw4RXv2zSjLydE2SbZwVyX5Ft3ADKWsZRwP5SJBYfrAaViBUqYvl&show_text=true&width=500" width="500" height="663" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+    <div class="facebook-embed">
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbrokers.juridico%2Fposts%2Fpfbid06yFd5QU59152ubWgJZyHLw1giegRMZbjBKi8ghVjppfoMxrMj8B4vAPC6dJ7Euspl&show_text=true&width=500" width="500" height="600" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+    <div class="facebook-embed">
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbrokers.juridico%2Fposts%2Fpfbid0KzLBnehqtHMuwVdmdFLSoYJyL22gxUzJvocjHzQnvB7WntcC4pKSWbUqbqXq3QbEl&show_text=true&width=500" width="500" height="600" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="section-header">
+    <div class="section-label">Preguntas Frecuentes</div>
+    <h2 class="section-title white">CONSULTAS COMUNES</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Qué servicios inmobiliarios ofrecen? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Ofrecemos ventas y alquileres de inmuebles, administración de consorcios, administración de alquileres, tasaciones y asesoramiento integral en operaciones inmobiliarias. Nuestro equipo combina experiencia legal e inmobiliaria.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿En qué ramas del derecho se especializan? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Nos especializamos en Derecho Inmobiliario, Empresarial, Civil y Comercial, Laboral, Familia y Sucesiones, y Penal. Cada caso es atendido por profesionales con experiencia específica en el área correspondiente.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Cómo puedo iniciar una consulta? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Podés contactarnos por WhatsApp al 358 437-2366, por email a brokersriocuarto@gmail.com, o visitarnos en nuestra oficina de Cabrera 1397, Río Cuarto. Ofrecemos una primera consulta para evaluar tu caso.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Realizan trámites de usucapión? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Sí, te ayudamos a obtener la escritura de tu inmueble mediante el proceso de usucapión. Consultanos sin cargo para evaluar tu situación y explicarte el procedimiento completo.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">¿Tienen experiencia en casos empresariales? <i class="fas fa-chevron-down"></i></button>
+      <div class="faq-answer">Sí, nuestro equipo combina una sólida experiencia profesional dentro del rubro Empresarial e Inmobiliario. Siempre el objetivo es el éxito y la satisfacción de nuestros clientes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section contacto" id="contacto">
+  <div class="section-header">
+    <div class="section-label">Contacto</div>
+    <h2 class="section-title">HABLEMOS DE TU PROYECTO</h2>
+  </div>
+  <div class="contacto-grid">
+    <div class="contacto-info">
+      <h3>COMUNICATE</h3>
+      <p>Estamos listos para ayudarte. Contactanos por WhatsApp, email o visitanos en nuestra oficina en Río Cuarto.</p>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="contacto-detail-text"><h4>WhatsApp</h4><p><a href="https://wa.me/5493584372366" target="_blank">+54 9 358 437-2366</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contacto-detail-text"><h4>Email</h4><p><a href="mailto:brokersriocuarto@gmail.com">brokersriocuarto@gmail.com</a></p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contacto-detail-text"><h4>Ubicación</h4><p>Cabrera 1397<br>Río Cuarto, Córdoba 5800</p></div>
+      </div>
+      <div class="contacto-detail">
+        <div class="contacto-detail-icon"><i class="fab fa-facebook"></i></div>
+        <div class="contacto-detail-text"><h4>Redes Sociales</h4><p><a href="https://www.facebook.com/brokers.juridico" target="_blank">Facebook Jurídico</a><br><a href="https://www.instagram.com/brokers.juridico" target="_blank">Instagram Jurídico</a><br><a href="https://www.instagram.com/estudiobrokers" target="_blank">Instagram Inmobiliario</a></p></div>
+      </div>
+    </div>
+    <div class="contacto-form">
+      <h3 class="form-title">ENVIÁ TU CONSULTA</h3>
+      <p class="form-subtitle">Completá el formulario y nos pondremos en contacto</p>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div>
+        <div class="form-group"><label>Apellido</label><input type="text" placeholder="Tu apellido"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Teléfono</label><input type="tel" placeholder="+54 ..."></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      </div>
+      <div class="form-group">
+        <label>Área de consulta</label>
+        <select>
+          <option value="" disabled selected>Seleccioná un área</option>
+          <option>Servicios Inmobiliarios</option>
+          <option>Derecho Inmobiliario</option>
+          <option>Derecho Empresarial</option>
+          <option>Derecho Civil y Comercial</option>
+          <option>Derecho Laboral</option>
+          <option>Derecho de Familia</option>
+          <option>Derecho Penal</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Mensaje</label><textarea placeholder="Contanos sobre tu consulta..."></textarea></div>
+      <button class="btn-submit">Enviar Consulta</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.576917627819!2d-64.35176242395454!3d-33.12636597348449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cdff8f01c5cfed%3A0x7f7bfbf8ef77f4f4!2sCabrera%201397%2C%20R%C3%ADo%20Cuarto%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1735000000000!5m2!1ses!2sar" allowfullscreen="" loading="lazy"></iframe>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="./logo.png" alt="Brokers"></div>
+      <p>Estudio Jurídico-Inmobiliario moderno. Servicios legales e inmobiliarios integrales en Río Cuarto, Córdoba.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#sobre">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/5493584372366" target="_blank">WhatsApp</a></li>
+        <li><a href="mailto:brokersriocuarto@gmail.com">Email</a></li>
+        <li><a href="https://www.facebook.com/brokers.juridico" target="_blank">Facebook</a></li>
+        <li><a href="https://www.instagram.com/brokers.juridico" target="_blank">Instagram</a></li>
+      </ul>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/brokers.juridico" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/brokers.juridico" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.instagram.com/estudiobrokers" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/5493584372366" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Brokers Jurídico · Inmobiliario<br>Desarrollado por <a href="https://instagram.com/sageedev" target="_blank" style="color:var(--coral)">@sageedev</a></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/5493584372366" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{navbar.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');mobileNav.classList.toggle('open')});
+function closeMobileNav(){hamburger.classList.remove('active');mobileNav.classList.remove('open')}
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+</script>
+</body>
+</html>
